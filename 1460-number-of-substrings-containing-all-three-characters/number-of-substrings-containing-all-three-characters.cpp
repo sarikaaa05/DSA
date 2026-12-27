@@ -1,36 +1,19 @@
 class Solution {
 public:
     int numberOfSubstrings(string s) {
+        
+        int lastseen[3] = {-1, -1, -1};
+        int cnt = 0;
         int n = s.size();
- 
-        // At least three characters are required.
-        if (n < 3) {
-            return 0;
-        }
- 
-        vector<int> frequency(3, 0);
- 
-        int left = 0;
-        long long count = 0;
- 
-        // Expand the window by moving the right boundary.
-        for (int right = 0; right < n; right++) {
-            frequency[s[right] - 'a']++;
- 
-            // Shrink while the current window contains all three characters.
-            while (
-                frequency[0] > 0 &&
-                frequency[1] > 0 &&
-                frequency[2] > 0
-            ) {
-                // Every later ending gives another valid substring.
-                count += n - right;
- 
-                frequency[s[left] - 'a']--;
-                left++;
+
+        for(int i = 0; i < n; i++) {
+            lastseen[s[i]-'a'] = i;
+            if(lastseen[0]!= -1 && lastseen[1]!= -1 && lastseen[2]!= -1)
+            {
+           cnt = cnt + min(lastseen[0], min(lastseen[1], lastseen[2])) + 1;
             }
         }
- 
-        return count;
+
+        return cnt;
     }
 };
