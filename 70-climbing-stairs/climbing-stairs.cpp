@@ -1,23 +1,27 @@
 class Solution {
 public:
     int climbStairs(int n) {
-        vector<int> dp(n + 1, 0);
- 
-        // Ground level represents one empty sequence.
-        dp[0] = 1;
- 
-        // A positive staircase needs the first base count.
-        if (n >= 1) {
-            dp[1] = 1;
+        
+        // The two smallest targets each have one sequence.
+        if (n <= 1) {
+            return 1;
         }
  
-        // Increasing order keeps both earlier counts ready.
+        // Previous values represent steps zero and one.
+        int prev2 = 1;
+        int prev1 = 1;
+ 
+        // Increasing order keeps the retained states aligned.
         for (int step = 2; step <= n; step++) {
             // Both final-jump groups form the current count.
-            dp[step] = dp[step - 1] + dp[step - 2];
+            int current = prev1 + prev2;
+ 
+            // Left shift preserves the newest two counts.
+            prev2 = prev1;
+            prev1 = current;
         }
  
-        // Target entry stores the complete answer.
-        return dp[n];
+        // Final prev1 represents target step n.
+        return prev1;
     }
 };
